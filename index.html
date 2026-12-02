@@ -2,47 +2,30 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sözden Şarkıya: Şarkı Sözü Arşivi</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fa520f' stroke='%2344403c' stroke-width='1.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='-apple-system,BlinkMacSystemFont,Inter,sans-serif' font-weight='800' font-size='13' letter-spacing='-0.5'%3EMK%3C/text%3E%3C/svg%3E">
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Sözden Şarkıya &amp; Müzik Dedektifi — VibeCodedApps Standalone</title>
+  <!-- Self-Hosted Local Fonts (KVKK m.9 & GDPR Art. 44 — Zero External Font CDN) -->
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <!-- Precompiled Tailwind CSS + MK Studio Mistral Theme -->
+  <link rel="stylesheet" href="css/tailwind.min.css">
   <link rel="stylesheet" href="css/mistral-theme.css">
   <link rel="stylesheet" href="css/app.css">
-  <style>
-    :root {
-      --mistral-ink: #1c1917;
-      --mistral-slate: #78716c;
-      --mistral-stone: #a8a29e;
-      --mistral-hairline: #e7e5e4;
-      --mistral-cream: #f5f5f4;
-      --mistral-cream-deeper: #e7e5e4;
-      --mistral-cream-light: #fafaf9;
-      --mistral-beige-deep: #d6d3d1;
-    }
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #fafaf9; color: var(--mistral-ink); }
-    h1, h2, h3, h4, .font-editorial { font-family: 'Newsreader', serif; }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
-    .bg-mistral-cream { background-color: var(--mistral-cream); }
-    .bg-mistral-cream-deeper { background-color: var(--mistral-cream-deeper); }
-    .bg-mistral-cream-light { background-color: var(--mistral-cream-light); }
-    .text-mistral-ink { color: var(--mistral-ink); }
-    .text-mistral-slate { color: var(--mistral-slate); }
-    .text-mistral-stone { color: var(--mistral-stone); }
-    .border-mistral-hairline { border-color: var(--mistral-hairline); }
-    .hover\\:bg-mistral-cream:hover { background-color: var(--mistral-cream) !important; }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E2028'/%3E%3Cstop offset='100%25' stop-color='%23090A0F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='url(%23bg)' stroke='%232E323E' stroke-width='1.5'/%3E%3Cpath d='M7.5 27.5V12.5H10.6L14.5 20.2L18.4 12.5H21.5V27.5H18.6V17.6L15.4 23.8H13.6L10.4 17.6V27.5H7.5Z' fill='%23FFFFFF'/%3E%3Cpath d='M24.2 27.5V12.5H27.2V19.2L32.8 12.5H36.5L30.5 19.4L36.8 27.5H33.1L28.4 21.3L27.2 22.7V27.5H24.2Z' fill='%23FFFFFF'/%3E%3Ccircle cx='35.2' cy='9.2' r='2' fill='%23FA520F'/%3E%3C/svg%3E">
+  <script>
+    window.__VIBE_STANDALONE__ = true;
+    window.__VIBE_APP_ID__ = "sozden-sarkiya";
+  </script>
+  <script src="js/vibe-runtime.js"></script>
 </head>
-<body class="p-4 sm:p-8">
-  <div class="max-w-7xl mx-auto">
-    <div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<body class="bg-mistral-canvas text-mistral-ink min-h-screen flex flex-col antialiased selection:bg-mistral-orange selection:text-white">
+  <main class="flex-1 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full">
+<div class="vibe-page-header mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div class="flex items-center gap-3">
             
+            <span class="px-2.5 py-0.5 rounded-full bg-orange-50 border border-orange-200 text-mistral-orange text-[11px] font-mono font-bold">Popüler Kültür & Müzik</span>
           </div>
-          <h1 class="text-3xl font-extrabold tracking-tight mt-1 text-mistral-ink flex items-center gap-2">
-            <span>🎵</span> Sözden Şarkıya & Müzik Dedektifi
-          </h1>
+          <div class="flex items-center gap-3.5 mt-2"><span class="vibe-header-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-mistral-ink font-editorial">Sözden Şarkıya & Müzik Dedektifi</h1></div>
           <p class="text-mistral-slate text-sm mt-0.5">
             Aklınızda kalan bir dizeden şarkıyı bulun, sözlerini keşfedin ve 30 saniyelik önizlemesini dinleyin.
           </p>
@@ -66,7 +49,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <h2 class="text-2xl font-bold text-mistral-ink flex items-center gap-2">
-              <span>💿</span> Favori Çalma Listem & Şarkılarım
+              <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span> Favori Çalma Listem & Şarkılarım
             </h2>
             <p class="text-mistral-slate text-xs mt-1">
               Beğendiğiniz şarkıları tek tıkla koleksiyonunuza ekleyip dilediğiniz zaman dinleyebilir ve sözlerini açabilirsiniz.
@@ -81,10 +64,11 @@
           <!-- JS ile favoriler -->
         </div>
         <div id="saved-songs-empty" class="p-8 text-center rounded-2xl bg-white border border-mistral-hairline text-mistral-stone text-xs">
-          Henüz çalma listenize bir parça eklemediniz. Şarkı kartlarındaki 🔖 simgesine tıklayarak favorilerinize ekleyebilirsiniz.
+          Henüz çalma listenize bir parça eklemediniz. Şarkı kartlarındaki simgesine tıklayarak favorilerinize ekleyebilirsiniz.
         </div>
       </div>
 
+      
       <!-- ARAMA VE ŞARKI BULUCU KARTI -->
       <div class="p-6 rounded-2xl bg-white border border-mistral-hairline shadow-xl mb-8 space-y-4">
         <div>
@@ -94,8 +78,8 @@
           </p>
           <div class="relative flex flex-col sm:flex-row gap-3">
             <div class="relative flex-1">
-              <input type="text" id="input-lyrics-search" value="is this the real life" placeholder="Örn: 'mama just killed a man', 'benden öte benden ziyade', 'fly me to the moon'..." onkeyup="if(event.key==='Enter') searchMusic()" class="w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-mistral-hairline focus:border-pink-400 focus:outline-none text-mistral-ink text-sm placeholder-slate-500">
-              <span class="absolute left-3.5 top-3.5 text-mistral-stone text-base">🔍</span>
+              <input type="text" id="input-lyrics-search" value="is this the real life" placeholder="Örn:'mama just killed a man', 'benden öte benden ziyade', 'fly me to the moon'..." onkeyup="if(event.key==='Enter') searchMusic()" class="w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-mistral-hairline focus:border-pink-400 focus:outline-none text-mistral-ink text-sm placeholder-slate-500">
+              <span class="absolute left-3.5 top-3.5 text-mistral-stone text-base"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
             </div>
             <button onclick="searchMusic()" class="px-6 py-3 rounded-xl bg-pink-500 hover:bg-pink-400 text-white font-bold text-sm transition shadow-lg shadow-pink-500/20 shrink-0 flex items-center justify-center gap-2">
               <span>Şarkıyı Bul</span> &rarr;
@@ -107,19 +91,19 @@
         <div class="pt-2 flex flex-wrap items-center gap-2 text-xs">
           <span class="text-mistral-stone">Örnek Keşifler:</span>
           <button onclick="quickSearch('is this the real life')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream text-mistral-slate transition border border-mistral-hairline">
-            👑 Queen - Bohemian Rhapsody
+            Queen - Bohemian Rhapsody
           </button>
           <button onclick="quickSearch('dönence dönence')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream text-mistral-slate transition border border-mistral-hairline">
-            🎸 Barış Manço - Dönence
+            Barış Manço - Dönence
           </button>
           <button onclick="quickSearch('fly me to the moon')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream text-mistral-slate transition border border-mistral-hairline">
-            🌙 Frank Sinatra - Fly Me to the Moon
+            Frank Sinatra - Fly Me to the Moon
           </button>
           <button onclick="quickSearch('fesupanallah')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream text-mistral-slate transition border border-mistral-hairline">
-            ⚡ Erkin Koray - Fesupanallah
+            Erkin Koray - Fesupanallah
           </button>
           <button onclick="quickSearch('i used to rule the world')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream text-mistral-slate transition border border-mistral-hairline">
-            🏛️ Coldplay - Viva La Vida
+            Coldplay - Viva La Vida
           </button>
         </div>
       </div>
@@ -127,7 +111,7 @@
       <!-- ARAMA SONUÇLARI BAŞLIĞI -->
       <div class="mb-4 flex items-center justify-between">
         <h2 class="text-base font-bold text-mistral-ink flex items-center gap-2">
-          <span>🎧</span> Eşleşen Şarkılar
+          <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span> Eşleşen Şarkılar
         </h2>
         <span id="results-count" class="text-xs text-mistral-slate font-mono">Aranıyor...</span>
       </div>
@@ -143,7 +127,7 @@
       </div>
 
       <div id="empty-state" class="hidden py-16 text-center text-mistral-slate text-sm">
-        <div class="text-4xl mb-2">🎶</div>
+        <div class="text-4xl mb-2"><svg class="w-6 h-6 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
         <span>Bu sözlerle eşleşen bir şarkı bulunamadı. Lütfen kelimeleri kontrol edip tekrar deneyin.</span>
       </div>
 
@@ -152,9 +136,7 @@
         <div class="relative w-full max-w-2xl bg-white border border-mistral-hairline rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
           
           <!-- Kapat Butonu -->
-          <button onclick="closeModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white hover:bg-white text-mistral-slate hover:text-white flex items-center justify-center transition border border-mistral-hairline text-sm">
-            ✕
-          </button>
+          <button onclick="closeModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white hover:bg-mistral-cream text-mistral-slate hover:text-mistral-orange flex items-center justify-center transition border border-mistral-hairline text-sm"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
 
           <!-- Modal Başlık (Parça Bilgisi & Ses Çalar) -->
           <div class="p-6 bg-white border-b border-slate-750 flex flex-col sm:flex-row items-center gap-5 shrink-0">
@@ -180,15 +162,15 @@
           <div class="p-6 overflow-y-auto space-y-4 flex-1 lyrics-container bg-mistral-canvas">
             <div class="flex items-center justify-between pb-3 border-b border-mistral-hairline text-xs">
               <span class="text-mistral-slate uppercase font-semibold tracking-wider flex items-center gap-1.5">
-                <span>📜</span> Şarkı Sözleri (Lyrics)
+                <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span> Şarkı Sözleri (Lyrics)
               </span>
               <div class="flex items-center gap-2">
                 <button onclick="copyLyrics()" class="text-mistral-slate hover:text-pink-400 transition flex items-center gap-1">
-                  <span>📋</span> Sözleri Kopyala
+                  <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span> Sözleri Kopyala
                 </button>
                 <span class="text-slate-700">•</span>
-                <button onclick="toggleModalFavorite()" id="btn-modal-fav" class="text-mistral-slate hover:text-amber-400 transition flex items-center gap-1">
-                  <span id="modal-fav-icon">🔖</span> <span id="modal-fav-text">Listeme Ekle</span>
+                <button onclick="toggleModalFavorite()" id="btn-modal-fav" class="text-mistral-slate hover:text-amber-600 transition flex items-center gap-1">
+                  <span id="modal-fav-icon"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span> <span id="modal-fav-text">Listeme Ekle</span>
                 </button>
               </div>
             </div>
@@ -204,12 +186,15 @@
       <div id="music-toast" class="hidden fixed bottom-6 right-6 py-2.5 px-4 rounded-xl bg-pink-500 text-white font-semibold text-xs shadow-2xl transition z-50"></div>
 
       <!-- İstemci Mantığı -->
-  </div>
+  </main>
 
-  <footer class="mt-16 text-center text-xs text-mistral-stone border-t border-mistral-hairline pt-6">
-    <p><a href="https://github.com/melihkarasu/VibeCodedApps" target="_blank" rel="noopener" class="underline hover:text-mistral-ink">VibeCodedApps</a> projesinin parçası • Açık Kaynak Standalone Sürüm • Veriler: <a href="https://lrclib.net/" target="_blank" rel="noopener" class="underline hover:text-mistral-ink">LRCLIB</a> • <a href="https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/" target="_blank" rel="noopener" class="underline hover:text-mistral-ink">iTunes Search API</a></p>
+  <div class="sunset-stripe mt-auto"></div>
+  <footer class="bg-mistral-cream border-t border-mistral-beige-deep py-5 px-4 sm:px-6 text-mistral-slate text-xs">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>MK Studio · Zero-Backend Standalone Edition (Veriler yalnızca tarayıcınızda saklanır)</span>
+      <a href="https://github.com/melihkarasu/VibeCodedApps" target="_blank" rel="noopener noreferrer" class="hover:text-mistral-orange transition font-medium">VibeCodedApps Monorepo &rarr;</a>
+    </div>
   </footer>
-
-  <script src="js/app.js?v=20260928a"></script>
+  <script src="js/app.js" defer></script>
 </body>
 </html>
