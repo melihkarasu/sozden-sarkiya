@@ -177,7 +177,7 @@ let currentResults = [];
                     
                     ${hasPreview ? `
                       <div class="play-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity flex items-center justify-center">
-                        <button onclick="playPreviewByContext('results', ${idx})" class="w-12 h-12 rounded-full bg-pink-500 hover:bg-pink-400 text-white flex items-center justify-center shadow-lg transition transform hover:scale-110">
+                        <button data-vibe-onclick="playPreviewByContext|s:cmVzdWx0cw==|t:idx" class="w-12 h-12 rounded-full bg-pink-500 hover:bg-pink-400 text-white flex items-center justify-center shadow-lg transition transform hover:scale-110">
                           ▶
                         </button>
                       </div>
@@ -190,10 +190,10 @@ let currentResults = [];
                 </div>
 
                 <div class="pt-3 border-t border-mistral-hairline flex items-center justify-between mt-3">
-                  <button onclick="openLyricsModal(${idx})" class="text-xs text-pink-400 hover:text-pink-300 font-semibold transition">
+                  <button data-vibe-onclick="openLyricsModal|t:idx" class="text-xs text-pink-400 hover:text-pink-300 font-semibold transition">
                     Sözleri Oku &rarr;
                   </button>
-                  <button onclick="quickSaveSong(${idx})" class="text-xs text-mistral-slate hover:text-amber-600 transition p-1" title="Çalma Listeme Kaydet"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button>
+                  <button data-vibe-onclick="quickSaveSong|t:idx" class="text-xs text-mistral-slate hover:text-amber-600 transition p-1" title="Çalma Listeme Kaydet"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button>
                 </div>
               </div>
             `;
@@ -202,6 +202,7 @@ let currentResults = [];
 
         // 3. Ses Önizleme Çalar (30s Audio Player)
         // Baglam-tabanli guvenli onizleme (apostroflu sarki adlari HTML'i kiramaz)
+        window.playPreviewByContext = playPreviewByContext;
         function playPreviewByContext(context, idx) {
           if (context === 'results') {
             const item = (window.__renderedResults || [])[idx];
@@ -263,6 +264,7 @@ let currentResults = [];
         }
 
         // 4. Şarkı Sözü Detay Modalı
+        window.openLyricsModal = openLyricsModal;
         async function openLyricsModal(idx) {
           const song = currentResults[idx];
           if (!song) return;
@@ -280,7 +282,7 @@ let currentResults = [];
           const prevBox = document.getElementById('modal-preview-btn-container');
           if (song.previewUrl) {
             prevBox.innerHTML = `
-              <button onclick="playPreviewFromCurrentSong()" class="px-3 py-2 rounded-xl bg-pink-500 hover:bg-pink-400 text-white text-xs font-semibold flex items-center gap-1.5 transition shadow">
+              <button data-vibe-onclick="playPreviewFromCurrentSong" class="px-3 py-2 rounded-xl bg-pink-500 hover:bg-pink-400 text-white text-xs font-semibold flex items-center gap-1.5 transition shadow">
                 <span>▶</span> 30s Dinle
               </button>
             `;
@@ -386,6 +388,7 @@ let currentResults = [];
           await persistPlaylistToDb();
         }
 
+        window.quickSaveSong = quickSaveSong;
         async function quickSaveSong(idx) {
           const song = currentResults[idx];
           if (!song) return;
@@ -442,20 +445,33 @@ let currentResults = [];
               <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 bg-white">
                 <img src="${song.cover}" class="w-full h-full object-cover">
                 ${song.previewUrl ? `
-                  <button onclick="playPreviewByContext('playlist', ${idx})" class="absolute inset-0 bg-black/40 hover:bg-black/20 flex items-center justify-center text-white text-xs transition">
+                  <button data-vibe-onclick="playPreviewByContext|s:cGxheWxpc3Q=|t:idx" class="absolute inset-0 bg-black/40 hover:bg-black/20 flex items-center justify-center text-white text-xs transition">
                     ▶
                   </button>
                 ` : ''}
               </div>
-              <div class="flex-1 min-w-0 cursor-pointer" onclick="openLyricsFromSong(${JSON.stringify(song).replace(/"/g, '&quot;')})">
+              <div class="flex-1 min-w-0 cursor-pointer" data-song-index="${songIndex}" data-vibe-onclick="openLyricsByIndex|n:${songIndex}">
                 <h4 class="font-bold text-xs text-mistral-ink truncate group-hover:text-pink-600 transition">${escapeHtml(song.trackName)}</h4>
                 <p class="text-[11px] text-mistral-slate truncate">${escapeHtml(song.artistName)}</p>
               </div>
-              <button onclick="removeSavedSong(${idx})" class="text-mistral-stone hover:text-rose-500 p-1 rounded-lg hover:bg-rose-50 transition" title="Listeden çıkar"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+              <button data-vibe-onclick="removeSavedSong|t:idx" class="text-mistral-stone hover:text-rose-500 p-1 rounded-lg hover:bg-rose-50 transition" title="Listeden çıkar"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
             </div>
           `).join('');
         }
 
+        // Çalma listesi kartı: şarkı sözlerini index ile aç (CSP göçü helper'ı)
+        async function openLyricsByIndex(idx) {
+          const song = savedPlaylist[Number(idx)];
+          if (!song) return;
+          const i = currentResults.findIndex(s => s.trackName === song.trackName && s.artistName === song.artistName);
+          if (i >= 0) { await openLyricsModal(i); return; }
+          // Sonuçlarda yoksa geçici listeye al
+          currentResults.unshift(song);
+          await openLyricsModal(0);
+        }
+        window.openLyricsByIndex = openLyricsByIndex;
+
+        window.removeSavedSong = removeSavedSong;
         async function removeSavedSong(idx) {
           savedPlaylist.splice(idx, 1);
           renderSavedSongs();
@@ -493,3 +509,4 @@ let currentResults = [];
           searchMusic();
           loadPlaylistFromDb();
         });
+window.playPreviewFromCurrentSong = playPreviewFromCurrentSong;
