@@ -180,7 +180,7 @@ let currentResults = [];
               <div class="song-card p-4 rounded-2xl bg-white border border-mistral-hairline hover:border-pink-500/50 transition-all duration-300 shadow-lg flex flex-col justify-between group">
                 <div>
                   <div class="relative w-full aspect-square rounded-xl overflow-hidden mb-3 bg-white shadow">
-                    <img src="${item.cover}" alt="${item.trackName}" class="w-full h-full object-cover">
+                    <img src="${/^https?:\/\//i.test(String(item.cover || '')) ? escapeHtml(item.cover) : ''}" alt="${escapeHtml(item.trackName)}" class="w-full h-full object-cover">
                     
                     ${hasPreview ? `
                       <div class="play-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity flex items-center justify-center">
@@ -191,9 +191,9 @@ let currentResults = [];
                     ` : ''}
                   </div>
 
-                  <h3 class="font-bold text-sm text-mistral-ink group-hover:text-pink-400 transition truncate">${item.trackName}</h3>
-                  <p class="text-xs text-pink-400/90 font-medium truncate mt-0.5">${item.artistName}</p>
-                  <p class="text-[11px] text-mistral-slate truncate mt-0.5">${item.albumName || 'Single'}</p>
+                  <h3 class="font-bold text-sm text-mistral-ink group-hover:text-pink-400 transition truncate">${escapeHtml(item.trackName)}</h3>
+                  <p class="text-xs text-pink-400/90 font-medium truncate mt-0.5">${escapeHtml(item.artistName)}</p>
+                  <p class="text-[11px] text-mistral-slate truncate mt-0.5">${escapeHtml(item.albumName || 'Single')}</p>
                 </div>
 
                 <div class="pt-3 border-t border-mistral-hairline flex items-center justify-between mt-3">
@@ -484,7 +484,7 @@ let currentResults = [];
           window.vibeSetHTML(grid, savedPlaylist.map((song, idx) => `
             <div class="p-3 rounded-2xl bg-white border border-mistral-hairline flex items-center justify-between gap-3 group hover:border-pink-300 transition">
               <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 bg-white">
-                <img src="${song.cover}" class="w-full h-full object-cover">
+                <img src="${/^https?:\/\//i.test(String(song.cover || '')) ? escapeHtml(song.cover) : ''}" alt="${escapeHtml(song.trackName)}" class="w-full h-full object-cover">
                 ${song.previewUrl ? `
                   <button data-vibe-onclick="playPreviewByContext|s:cGxheWxpc3Q=|n:${idx}" class="absolute inset-0 bg-black/40 hover:bg-black/20 flex items-center justify-center text-white text-xs transition">
                     ▶
